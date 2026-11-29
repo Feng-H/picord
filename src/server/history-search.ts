@@ -93,8 +93,8 @@ export function entryWords(entry: EntryRecord): ParsedEntry {
     return { id, role, when, text: parts.join(" ") };
 }
 
-function withHashPrefix(value: string): string {
-    return `#${value.replace(/^#/, "")}`;
+function withHashPrefix(value: string | undefined): string {
+    return `#${(value ?? "").replace(/^#/, "")}`;
 }
 
 export class HistorySearchEngine {
