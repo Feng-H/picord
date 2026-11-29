@@ -85,7 +85,7 @@ let sessions = [];
     record(
         "sessions.list",
         out.status === 200 && sessions.length > 0,
-        `${sessions.length} 个会话,其中频道 ${channels.length} 个: ${channels.map((s) => "#" + s.title).join(", ")}`,
+        `${sessions.length} 个会话,其中频道 ${channels.length} 个: ${channels.map((s) => "#" + s.title.replace(/^#/, "")).join(", ")}`,
     );
     globalThis.__scratch = sessions.find((s) => s.title === "你好")?.id ?? sessions[0]?.id;
     globalThis.__channels = channels;
