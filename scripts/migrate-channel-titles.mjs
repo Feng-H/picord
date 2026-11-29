@@ -20,20 +20,26 @@ let cookie = "";
 
 async function call(path, { method = "GET", body } = {}) {
     const init = { method, headers: { "x-pocket": "1" }, redirect: "manual" };
+
     if (cookie !== "") {
         init.headers.cookie = cookie;
     }
+
     if (body !== undefined) {
         init.body = JSON.stringify(body);
         init.headers["content-type"] = "application/json";
     }
+
     const out = await fetch(`${base}${path}`, init);
+
     cookie = out.headers.get("set-cookie") ?? cookie;
+
     return out;
 }
 
 // 1. 登录(token 换 cookie)
 const login = await call(`/login?token=${token}`);
+
 if (login.status !== 303) {
     console.error(`登录失败 status=${login.status}`);
     process.exit(1);
@@ -45,8 +51,10 @@ const channels = sessions.filter((s) => s.channel === true);
 const plan = channels.filter((s) => !String(s.title ?? "").startsWith("#"));
 
 console.log(`频道 ${channels.length} 个,其中待迁移 ${plan.length} 个:`);
+
 for (const s of plan) {
     const bare = String(s.title ?? "").replace(/^#/, "");
+
     console.log(`  ${s.id}: ${JSON.stringify(s.title)} → "#${bare}"`);
 }
 
@@ -54,6 +62,7 @@ if (plan.length === 0) {
     console.log("无需迁移:所有频道标题都已是规范写法。");
     process.exit(0);
 }
+
 if (!apply) {
     console.log("dry-run 结束;确认无误后加 --apply 执行。");
     process.exit(0);
@@ -61,25 +70,31 @@ if (!apply) {
 
 // 3. 逐个改名(产品自己的写法:normalizeChannelName 规范化后存 "#名字")
 const failures = [];
+
 for (const s of plan) {
     const bare = String(s.title ?? "").replace(/^#/, "");
     const out = await call(`/api/sessions/${s.id}`, { method: "POST", body: { title: bare } });
+
     if (out.status !== 200) {
         const detail = await out.text();
+
         console.error(`✗ ${s.id} 改名失败 status=${out.status}: ${detail}`);
         failures.push(s.id);
         continue;
     }
+
     console.log(`✓ ${s.id}: "${s.title}" → "#${bare}"`);
 }
 
 // 4. 复核
 const after = await (await call("/api/sessions")).json();
 const bad = after.filter((s) => s.channel === true && !String(s.title ?? "").startsWith("#"));
+
 if (failures.length > 0) {
     console.error(`有 ${failures.length} 个迁移失败(见上),其余已完成;处理后可重跑本脚本。`);
     process.exit(1);
 }
+
 if (bad.length === 0) {
     console.log("迁移完成:所有频道标题都已是规范写法 #名字。");
 } else {
