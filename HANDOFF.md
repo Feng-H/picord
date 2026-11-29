@@ -57,7 +57,9 @@
 10. **流程约定(2026-11-28 用户拍板):一切开发、运维、bug 修复都遵循 `.agents/skills/` 里的
    mattpocock 技能**:bug 先走 `diagnosing-bugs`(先建红→绿反馈环再动手),修复用 `tdd`
    (在约定接缝上测行为),新功能用 `implement` + `tdd`,收尾跑 `code-review`,提交信息照
-   `pr` 的规矩。不要绕过流程直接改代码。
+   `pr` 的规矩。不要绕过流程直接改代码。配套配置已于 2026-11-29 完成：问题清单
+   在 GitHub `Feng-H/picord`（务必带 `-R`，裸 `gh` 会指到上游），标签五件套已建，
+   详见 `docs/agents/issue-tracker.md`、`docs/agents/triage-labels.md`、`docs/agents/domain.md`。
 
 ## 五、进行中 / 待办(交接时快照)
 
