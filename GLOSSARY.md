@@ -4,6 +4,8 @@ A self-hosted, Discord-style personal Agent runtime built on Pi.
 
 ## Channels
 
+频道标题在账本里的规范写法是「`#名字`」(ADR-0010);显示层会先去掉多余的 `#` 再统一补一个,所以任何频道都只显示一个井号。
+
 **Channel**:
 A named, persistent discussion space in Picord, presented to users with a `#` prefix and serving as a dedicated venue for agent workflows, schedules, and cross-channel collaboration.
 _Avoid_: Room, topic, group chat, session channel.
