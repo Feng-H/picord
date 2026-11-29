@@ -924,10 +924,10 @@ function SessionRow({
                 ${channel && html`<span class="channel-hash" aria-hidden="true">#</span>`}
                 ${
                     hit
-                        ? html`<span class="session-name">${channel ? (session.title ?? "") : title}</span>
+                        ? html`<span class="session-name">${channel ? (session.title ?? "").replace(/^#/, "") : title}</span>
                             ${session.ownerName ? html`<span class="muted small"> · ${session.ownerName}</span>` : ""}
                             <span class="session-hit">${withMark(hit, needle)}</span>`
-                        : html`${withMark(channel ? (session.title ?? "") : (session.title ?? t("New session")), needle)}${session.ownerName ? html`<span class="muted small"> · ${session.ownerName}</span>` : ""}`
+                        : html`${withMark(channel ? (session.title ?? "").replace(/^#/, "") : (session.title ?? t("New session")), needle)}${session.ownerName ? html`<span class="muted small"> · ${session.ownerName}</span>` : ""}`
                 }
             </span>
             <span class="session-side">

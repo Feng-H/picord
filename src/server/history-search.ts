@@ -93,6 +93,10 @@ export function entryWords(entry: EntryRecord): ParsedEntry {
     return { id, role, when, text: parts.join(" ") };
 }
 
+function withHashPrefix(value: string): string {
+    return `#${value.replace(/^#/, "")}`;
+}
+
 export class HistorySearchEngine {
     readonly #dataSource: HistoryDataSource;
     readonly #cache = new Map<number, { lastIndexedEntryId: number; entries: ParsedEntry[] }>();
@@ -129,7 +133,7 @@ export class HistorySearchEngine {
 
                 targets.push({
                     id: session.id,
-                    label: `#${session.title ?? "untitled"}${ownerSuffix(session)}${marks === "" ? "" : ` (${marks})`}`,
+                    label: `${withHashPrefix(session.title ?? "untitled")}${ownerSuffix(session)}${marks === "" ? "" : ` (${marks})`}`,
                     channel: session.channel,
                 });
             }
@@ -142,7 +146,7 @@ export class HistorySearchEngine {
                 if (session.channel && allowed(session.id)) {
                     targets.push({
                         id: session.id,
-                        label: `#${session.title}${ownerSuffix(session)} (channel)`,
+                        label: `${withHashPrefix(session.title)}${ownerSuffix(session)} (channel)`,
                         channel: true,
                     });
                 }
@@ -156,7 +160,7 @@ export class HistorySearchEngine {
                 if (!session.channel && allowed(session.id)) {
                     targets.push({
                         id: session.id,
-                        label: `#${session.title ?? "chat"}${ownerSuffix(session)}`,
+                        label: `${withHashPrefix(session.title ?? "chat")}${ownerSuffix(session)}`,
                         channel: false,
                     });
                 }
@@ -183,7 +187,7 @@ export class HistorySearchEngine {
 
             return found.map((each) => ({
                 id: each.id,
-                label: `#${each.title ?? channelName}${ownerSuffix(each)} (channel)`,
+                label: `${withHashPrefix(each.title ?? channelName)}${ownerSuffix(each)} (channel)`,
                 channel: true,
             }));
         }
@@ -200,7 +204,7 @@ export class HistorySearchEngine {
             return [
                 {
                     id,
-                    label: `#${meta?.title ?? lower}${meta?.channel ? " (channel)" : ""}`,
+                    label: `${withHashPrefix(meta?.title ?? lower)}${meta?.channel ? " (channel)" : ""}`,
                     channel: meta?.channel,
                 },
             ];
@@ -212,7 +216,7 @@ export class HistorySearchEngine {
         return [
             {
                 id: activeSessionId,
-                label: `#${meta?.title ?? "this conversation"}${meta?.channel ? " (channel)" : ""}`,
+                label: `${withHashPrefix(meta?.title ?? "this conversation")}${meta?.channel ? " (channel)" : ""}`,
                 channel: meta?.channel,
             },
         ];
