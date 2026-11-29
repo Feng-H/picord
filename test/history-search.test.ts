@@ -190,6 +190,7 @@ test("HistorySearchEngine enforces limit clamping between 1 and 25", async () =>
 
 test("channel labels keep a single hash for titles stored with a leading hash", () => {
     const ds = new InMemoryHistoryDataSource();
+
     // 2026-11-24 起的新频道标题带 "#"(createSession/rename 存 "#name"),老频道存裸名
     ds.sessions = [
         { id: 3004, title: "#learn-picord", channel: true },
@@ -199,14 +200,17 @@ test("channel labels keep a single hash for titles stored with a leading hash", 
     const engine = new HistorySearchEngine(ds);
 
     const channels = engine.resolveScope(1, "channels");
+
     assert.deepEqual(
         channels.map((t) => t.label),
         ["#learn-picord (channel)", "#zk-review (channel)"],
     );
 
     const byName = engine.resolveScope(1, "#learn-picord");
+
     assert.equal(byName[0]?.label, "#learn-picord (channel)");
 
     const byId = engine.resolveScope(3004, "3004");
+
     assert.equal(byId[0]?.label, "#learn-picord (channel)");
 });
